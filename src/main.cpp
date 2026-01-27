@@ -12,8 +12,6 @@ int main() {
     bn::random rng = bn::random();
     bn::backdrop::set_color(bn::color(16, 0, 0));
     bn::vector<bn::sprite_ptr, 50> hive = {};
-    // bn::sprite_ptr hymenoptera = bn::sprite_items::bee.create_sprite();
-    
 
     while (true) {
         if (bn::keypad::a_pressed() && hive.size() < 50) {
@@ -25,7 +23,6 @@ int main() {
             bn::fixed new_y = bees.y() + rng.get_fixed(-1, 1);
             bees.set_x(new_x);
             bees.set_y(new_y);
-
         }
         
         rng.update();
