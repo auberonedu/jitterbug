@@ -26,7 +26,7 @@ int main()
             bn::fixed new_x = bugs.x() + rng.get_fixed(-1, 1);   // [-1, 1)
             bn::fixed new_y = bug.y() + rng.get_fixed(-1, 1);   // [-1, 1)
 
-            bug.set_x(new_x);
+                bug.set_x(new_x);
             bug.set_y(new_y);
         }
 
@@ -38,7 +38,7 @@ int main()
                 // optional: do nothing or overwrite an old one
             }
 
-            
+
             else
             {
                 // Give the new bug a starting position (e.g. center of screen)
