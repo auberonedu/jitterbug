@@ -13,9 +13,6 @@ int main() {
     bn::sprite_ptr caterpillar = bn::sprite_items::bug.create_sprite();
 
     while(true) {
-
-
-
         bn::core::update();
     }
 }
