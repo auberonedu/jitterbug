@@ -2,6 +2,8 @@
 #include <bn_color.h>
 #include <bn_backdrop.h>
 
+#include "bn_sprite_items_bee.h"
+
 int main() {
     bn::core::init();
 
