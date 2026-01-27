@@ -17,14 +17,16 @@ int main() {
 
     bn::vector<bn::sprite_ptr, 50> spiders = {};
 
-    bn::sprite_ptr spider = bn::sprite_items::spider.create_sprite();
+    // bn::sprite_ptr spider = bn::sprite_items::spider.create_sprite();
 
 	while(true) {
-        bn::fixed new_x = spider.x() + rng.get_fixed (-1, 1);
-        bn::fixed new_y = spider.y() + rng.get_fixed (-1, 1);
+        for(bn::sprite_ptr& spider : spiders) {
+            bn::fixed new_x = spider.x() + rng.get_fixed (-1, 1);
+            bn::fixed new_y = spider.y() + rng.get_fixed (-1, 1);
 
-        spider.set_x(new_x);
-        spider.set_y(new_y);
+            spider.set_x(new_x);
+            spider.set_y(new_y);
+        }
 
         if(bn::keypad::a_pressed()) {
             spiders.push_back(bn::sprite_items::spider.create_sprite());
