@@ -11,6 +11,7 @@
 int main() {
     bn::core::init();
 
+    // Random Number Generator
     bn::random rng = bn::random();
 
     bn::backdrop::set_color(bn::color(31, 0, 31));
