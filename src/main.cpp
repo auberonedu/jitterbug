@@ -37,6 +37,8 @@ int main()
             {
                 // optional: do nothing or overwrite an old one
             }
+
+            
             else
             {
                 // Give the new bug a starting position (e.g. center of screen)
