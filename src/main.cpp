@@ -3,34 +3,48 @@
 #include <bn_color.h>
 #include <bn_random.h>
 #include <bn_keypad.h>
+#include <bn_vector.h>
+#include <bn_fixed_point.h>
 
 #include "bn_sprite_items_bug.h"
 
-int main() {
-     bn::core::init();
-     
-     bn::random rng = bn::random();
+int main()
+{
+    bn::core::init();
 
-     bn::backdrop::set_color(bn::color(31,9,24));
+    bn::random rng;
 
-     bn::vector<bn::sprite_ptr, 16> bugs;
+    bn::backdrop::set_color(bn::color(31, 9, 24));
 
-    //  bn::sprite_ptr bug_sprite = bn::sprite_items::bug.create_sprite();
+    bn::vector<bn::sprite_ptr, 16> bugs;
 
-     while(true) {
-        for(bn::sprite_ptr& bug: bugs) { //name of your bug file
-            bn::fixed new_x = bug.x() + rng.get_fixed(-1, 1);
-            bn::fixed new_y = bug.y() + rng.get_fixed(-1, 1);
+    while(true)
+    {
+        // Move existing bugs randomly
+        for(bn::sprite_ptr& bug : bugs)
+        {
+            bn::fixed new_x = bugs.x() + rng.get_fixed(-1, 1);   // [-1, 1)
+            bn::fixed new_y = bug.y() + rng.get_fixed(-1, 1);   // [-1, 1)
 
             bug.set_x(new_x);
-            bug.set_y(new_y);   
+            bug.set_y(new_y);
         }
 
-        if(bn::keypad::a_pressed()) {
-            bugs.push_back(bug_sprite_items::bug.create_sprite());
+        // Spawn a new bug when A is pressed
+        if(bn::keypad::a_pressed())
+        {
+            if(bugs.full())
+            {
+                // optional: do nothing or overwrite an old one
+            }
+            else
+            {
+                // Give the new bug a starting position (e.g. center of screen)
+                bn::sprite_ptr new_bug = bn::sprite_items::bug.create_sprite(0, 0);
+                bugs.push_back(bn::move(new_bug));
+            }
         }
 
-        rng.update();
         bn::core::update();
-     } 
+    }
 }
